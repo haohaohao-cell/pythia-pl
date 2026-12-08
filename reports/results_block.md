@@ -1,21 +1,21 @@
-**Out-of-sample: 3,094 matches, 9 seasons (2018-19 → 2026-27).** Lower log loss is better.
+**Out-of-sample: 3,114 matches, 9 seasons (2018-19 → 2026-27).** Lower log loss is better.
 
 | Model | Log loss | Brier | RPS | Accuracy |
 | --- | --- | --- | --- | --- |
-| Closing line (de-vigged) | 0.9578 | 0.5674 | 0.1958 | 0.5485 |
-| Blend (Elo + DC + GBDT) | 0.9783 | 0.5815 | 0.2024 | 0.5310 |
-| Elo + softmax | 0.9802 | 0.5825 | 0.2028 | 0.5330 |
-| Gradient boosting | 0.9933 | 0.5906 | 0.2058 | 0.5229 |
-| Dixon-Coles | 0.9958 | 0.5934 | 0.2082 | 0.5120 |
-| Base rates | 1.0687 | 0.6469 | 0.2341 | 0.4373 |
+| Closing line (de-vigged) | 0.9587 | 0.5679 | 0.1957 | 0.5475 |
+| Blend (Elo + DC + GBDT) | 0.9786 | 0.5817 | 0.2022 | 0.5305 |
+| Elo + softmax | 0.9809 | 0.5830 | 0.2027 | 0.5321 |
+| Gradient boosting | 0.9923 | 0.5901 | 0.2055 | 0.5244 |
+| Dixon-Coles | 0.9961 | 0.5936 | 0.2080 | 0.5112 |
+| Base rates | 1.0690 | 0.6471 | 0.2338 | 0.4374 |
 
-Gap to the closing line: **+0.0206** log loss (95% CI +0.0142 to +0.0266). Not statistically distinguishable from the market — by design.
+Gap to the closing line: **+0.0199** log loss (95% CI +0.0138 to +0.0264). Not statistically distinguishable from the market — by design.
 
 | Club | Projected pts | Title | Top 4 | Relegated |
 | --- | --- | --- | --- | --- |
-| Arsenal | 82.88 | 84.4% | 99.8% | 0.0% |
-| Man City | 72.76 | 11.6% | 91.5% | 0.0% |
-| Brighton | 66.22 | 1.9% | 64.7% | 0.0% |
-| Liverpool | 64.62 | 1.2% | 54.0% | 0.0% |
-| Brentford | 62.01 | 0.6% | 36.7% | 0.0% |
-| Bournemouth | 59.73 | 0.2% | 24.4% | 0.0% |
+| Arsenal | 80.86 | 79.0% | 99.7% | 0.0% |
+| Man City | 73.38 | 17.6% | 94.8% | 0.0% |
+| Brighton | 65.07 | 1.7% | 61.8% | 0.0% |
+| Liverpool | 62.73 | 0.8% | 45.6% | 0.0% |
+| Brentford | 61.79 | 0.6% | 39.7% | 0.0% |
+| Hull | 57.77 | 0.1% | 17.8% | 0.0% |
