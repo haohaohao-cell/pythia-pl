@@ -81,27 +81,27 @@ honest evaluation, not in scale.
 
 <!-- RESULTS:START -->
 
-**Out-of-sample: 3,134 matches, 9 seasons (2018-19 → 2026-27).** Lower log loss is better.
+**Out-of-sample: 3,144 matches, 9 seasons (2018-19 → 2026-27).** Lower log loss is better.
 
 | Model | Log loss | Brier | RPS | Accuracy |
 | --- | --- | --- | --- | --- |
-| Closing line (de-vigged) | 0.9586 | 0.5679 | 0.1957 | 0.5475 |
-| Blend (Elo + DC + GBDT) | 0.9786 | 0.5817 | 0.2022 | 0.5310 |
-| Elo + softmax | 0.9804 | 0.5827 | 0.2025 | 0.5325 |
-| Gradient boosting | 0.9935 | 0.5908 | 0.2056 | 0.5217 |
-| Dixon-Coles | 0.9957 | 0.5933 | 0.2078 | 0.5112 |
-| Base rates | 1.0689 | 0.6470 | 0.2338 | 0.4378 |
+| Closing line (de-vigged) | 0.9588 | 0.5681 | 0.1957 | 0.5477 |
+| Blend (Elo + DC + GBDT) | 0.9789 | 0.5819 | 0.2022 | 0.5302 |
+| Elo + softmax | 0.9808 | 0.5830 | 0.2026 | 0.5324 |
+| Gradient boosting | 0.9936 | 0.5909 | 0.2056 | 0.5184 |
+| Dixon-Coles | 0.9958 | 0.5935 | 0.2078 | 0.5111 |
+| Base rates | 1.0691 | 0.6471 | 0.2338 | 0.4373 |
 
-Gap to the closing line: **+0.0201** log loss (95% CI +0.0139 to +0.0262). Not statistically distinguishable from the market — by design.
+Gap to the closing line: **+0.0201** log loss (95% CI +0.0140 to +0.0261). Not statistically distinguishable from the market — by design.
 
 | Club | Projected pts | Title | Top 4 | Relegated |
 | --- | --- | --- | --- | --- |
-| Arsenal | 83.17 | 87.0% | 99.9% | 0.0% |
-| Man City | 73.01 | 10.0% | 93.2% | 0.0% |
-| Brighton | 68.13 | 2.3% | 75.3% | 0.0% |
-| Liverpool | 63.26 | 0.4% | 42.4% | 0.0% |
-| Brentford | 61.30 | 0.2% | 29.3% | 0.0% |
-| Hull | 58.83 | 0.1% | 16.9% | 0.0% |
+| Arsenal | 81.54 | 77.1% | 99.9% | 0.0% |
+| Man City | 74.48 | 16.9% | 96.0% | 0.0% |
+| Brighton | 70.45 | 5.3% | 87.0% | 0.0% |
+| Liverpool | 63.24 | 0.4% | 42.3% | 0.0% |
+| Brentford | 59.90 | 0.1% | 20.7% | 0.0% |
+| Aston Villa | 59.75 | 0.1% | 20.3% | 0.0% |
 
 <!-- RESULTS:END -->
 
@@ -122,20 +122,23 @@ and dropped otherwise.
 
 <!-- FIXTURES:START -->
 
-**Round of 2026-12-26: 10 fixtures.** No prices published yet — model probabilities only.
+**Round of 2026-12-29: 10 fixtures.** Prices are de-vigged Pinnacle openers (`PPH+PPD+PPA`).
 
-| Kick-off | Fixture | Model H / D / A | Pick |
-| --- | --- | --- | --- |
-| 12-26 12:30 | Aston Villa v Leeds | 0.46 / 0.27 / 0.27 | H 46% |
-| 12-26 15:00 | Ipswich v Brentford | 0.16 / 0.22 / 0.61 | A 61% |
-| 12-26 15:00 | Everton v Sunderland | 0.46 / 0.27 / 0.26 | H 46% |
-| 12-26 15:00 | Fulham v Brighton | 0.30 / 0.27 / 0.44 | A 44% |
-| 12-26 15:00 | Tottenham v Bournemouth | 0.36 / 0.27 / 0.36 | H 36% |
-| 12-26 17:30 | Hull v Liverpool | 0.37 / 0.28 / 0.35 | H 37% |
-| 12-26 20:00 | Newcastle v Man City | 0.26 / 0.27 / 0.47 | A 47% |
-| 12-27 14:00 | Coventry v Chelsea | 0.24 / 0.24 / 0.51 | A 51% |
-| 12-27 16:30 | Man United v Nott'm Forest | 0.43 / 0.25 / 0.32 | H 43% |
-| 12-27 19:00 | Crystal Palace v Arsenal | 0.14 / 0.22 / 0.65 | A 65% |
+| Kick-off | Fixture | Model H / D / A | Price H / D / A | Pick |
+| --- | --- | --- | --- | --- |
+| 12-29 19:30 | Hull v Leeds | 0.42 / 0.28 / 0.30 | 0.20 / 0.27 / 0.54 | H 42% |
+| 12-29 19:30 | Tottenham v Brighton | 0.31 / 0.26 / 0.43 | 0.29 / 0.28 / 0.42 | A 43% |
+| 12-29 20:15 | Everton v Man City | 0.19 / 0.24 / 0.57 | 0.19 / 0.22 / 0.59 | A 57% |
+| 12-30 19:30 | Man United v Sunderland | 0.50 / 0.25 / 0.24 | 0.61 / 0.22 / 0.17 | H 50% |
+| 12-30 19:30 | Fulham v Arsenal | 0.17 / 0.24 / 0.59 | 0.14 / 0.21 / 0.64 | A 59% |
+| 12-30 19:30 | Newcastle v Nott'm Forest | 0.50 / 0.27 / 0.24 | 0.46 / 0.28 / 0.27 | H 50% |
+| 12-30 19:30 | Coventry v Brentford | 0.21 / 0.25 / 0.53 | 0.22 / 0.25 / 0.54 | A 53% |
+| 12-30 19:30 | Crystal Palace v Bournemouth | 0.28 / 0.27 / 0.45 | 0.26 / 0.26 / 0.48 | A 45% |
+| 12-30 20:15 | Aston Villa v Liverpool | 0.39 / 0.27 / 0.33 | 0.37 / 0.25 / 0.37 | H 39% |
+| 12-30 20:15 | Ipswich v Chelsea | 0.19 / 0.23 / 0.58 | 0.19 / 0.23 / 0.58 | A 58% |
+
+
+![Next round](reports/next_round.png)
 
 <!-- FIXTURES:END -->
 
@@ -149,18 +152,18 @@ week. It is the one artefact in this repository that gains value with time.
 
 <!-- LEDGER:START -->
 
-**2026-27 ledger: 160 matches settled.** Model 78 correct (48.8%), closing line 76 (47.5%); running log loss 1.0279 vs 1.0306.
+**2026-27 ledger: 170 matches settled.** Model 83 correct (48.8%), closing line 82 (48.2%); running log loss 1.0294 vs 1.0309.
 
 | Week | Matches | Model hits | Market hits | Model LL | Market LL |
 | --- | --- | --- | --- | --- | --- |
-| 2026-W44 | 9 | 6 | 5 | 1.0374 | 1.0174 |
-| 2026-W45 | 11 | 6 | 5 | 1.0308 | 1.0110 |
-| 2026-W47 | 9 | 4 | 4 | 1.0352 | 1.0265 |
-| 2026-W48 | 11 | 7 | 5 | 1.0393 | 1.0344 |
-| 2026-W49 | 20 | 8 | 8 | 1.0427 | 1.0431 |
-| 2026-W50 | 9 | 5 | 5 | 1.0397 | 1.0385 |
-| 2026-W51 | 10 | 7 | 6 | 1.0275 | 1.0288 |
-| 2026-W52 | 1 | 0 | 0 | 1.0279 | 1.0306 |
+| 2026-W44 | 9 | 6 | 5 | 1.0382 | 1.0174 |
+| 2026-W45 | 11 | 6 | 5 | 1.0314 | 1.0110 |
+| 2026-W47 | 9 | 4 | 4 | 1.0356 | 1.0265 |
+| 2026-W48 | 11 | 6 | 5 | 1.0394 | 1.0344 |
+| 2026-W49 | 20 | 8 | 8 | 1.0426 | 1.0431 |
+| 2026-W50 | 9 | 5 | 5 | 1.0396 | 1.0385 |
+| 2026-W51 | 10 | 7 | 6 | 1.0273 | 1.0288 |
+| 2026-W52 | 11 | 5 | 6 | 1.0294 | 1.0309 |
 
 <!-- LEDGER:END -->
 
@@ -190,10 +193,10 @@ Method: one temperature per model (`pᵢ → pᵢ^(1/T)`, renormalised), fitted 
 
 | Model | Log loss | With temperature | Delta | Median T |
 | --- | --- | --- | --- | --- |
-| Blend (Elo + DC + GBDT) | 0.9786 | 0.9816 | +0.0030 | 1.00 |
-| Elo + softmax | 0.9804 | 0.9820 | +0.0016 | 1.00 |
-| Dixon-Coles | 0.9957 | 1.0042 | +0.0085 | 1.03 |
-| Gradient boosting | 0.9935 | 0.9926 | -0.0008 | 1.15 |
+| Blend (Elo + DC + GBDT) | 0.9789 | 0.9817 | +0.0029 | 1.00 |
+| Elo + softmax | 0.9808 | 0.9823 | +0.0016 | 1.00 |
+| Dixon-Coles | 0.9958 | 1.0044 | +0.0085 | 1.03 |
+| Gradient boosting | 0.9936 | 0.9926 | -0.0010 | 1.16 |
 
 Temperatures are fitted on the **previous** season's out-of-sample forecasts, never on the season being scored. The median T moves between 1.00 and 1.14: blend and Elo stay at 1.00, and the only genuinely over-confident model is gradient boosting (T = 1.14, which does recover 0.0006) — but it is too weak for that to matter. **No model gets a meaningful calibration improvement.**
 
@@ -201,9 +204,9 @@ Temperatures are fitted on the **previous** season's out-of-sample forecasts, ne
 
 | Forecast | Reliability ↓ | Resolution ↑ | Brier |
 | --- | --- | --- | --- |
-| Closing line | 0.0011 | 0.0769 | 0.5700 |
-| Blend | 0.0016 | 0.0645 | 0.5830 |
-| Blend + temperature | 0.0013 | 0.0616 | 0.5855 |
+| Closing line | 0.0010 | 0.0768 | 0.5702 |
+| Blend | 0.0016 | 0.0651 | 0.5825 |
+| Blend + temperature | 0.0011 | 0.0617 | 0.5854 |
 
 Read it as: reliability is nearly identical (0.0016 vs 0.0012) and almost the whole gap is **resolution** (0.0661 vs 0.0786). The model is not over-confident, it simply knows less. That is why a temperature cannot close the gap, and why the only meaningful direction is more information (xG, injuries, European fixtures), not sharper tuning.
 
